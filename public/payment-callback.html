@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="payment-card callback-card">
+            <div id="loadingState" class="loader-container">
+                <div class="spinner"></div>
+                <h2>Verifying Payment...</h2>
+                <p>Please wait while we confirm your payment status.</p>
+            </div>
+
+            <div id="resultState" style="display: none;">
+                <div class="status-icon" id="statusIcon"></div>
+                <h2 id="statusTitle"></h2>
+                <p id="statusMessage"></p>
+
+                <div class="transaction-details" id="transactionDetails" style="display: none;">
+                    <h3>Transaction Details</h3>
+                    <div class="detail-row">
+                        <span class="label">Reference:</span>
+                        <span class="value" id="detailRef"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Amount:</span>
+                        <span class="value" id="detailAmount"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Currency:</span>
+                        <span class="value" id="detailCurrency"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Customer:</span>
+                        <span class="value" id="detailCustomer"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Email:</span>
+                        <span class="value" id="detailEmail"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Status:</span>
+                        <span class="value" id="detailStatus"></span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn-primary">Make Another Payment</a>
+                    <button onclick="window.print()" class="btn-secondary">Print Receipt</button>
+                </div>
+            </div>
+
+            <div id="errorState" style="display: none;">
+                <div class="status-icon error">❌</div>
+                <h2>Verification Failed</h2>
+                <p id="errorMessage"></p>
+                <div class="action-buttons">
+                    <a href="/" class="btn-primary">Return Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/callback.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3G Direct Pay - Payment Gateway</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="payment-card">
+            <div class="header">
+                <h1>Pay with 3G Direct Pay</h1>
+                <p class="subtitle">Secure, fast, and reliable payments</p>
+            </div>
+
+            <form id="paymentForm">
+                <!-- Amount -->
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <div class="input-with-icon">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="amount" step="0.01" min="1" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <!-- Currency -->
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency" required>
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="KES">KES - Kenyan Shilling</option>
+                        <option value="UGX">UGX - Ugandan Shilling</option>
+                        <option value="TZS">TZS - Tanzanian Shilling</option>
+                        <option value="RWF">RWF - Rwandan Franc</option>
+                        <option value="ZAR">ZAR - South African Rand</option>
+                    </select>
+                </div>
+
+                <!-- Service Description -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="What is this payment for?" required>
+                </div>
+
+                <!-- Customer Information -->
+                <div class="customer-info">
+                    <h3>Customer Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName" placeholder="e.g. John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Email Address</label>
+                        <input type="email" id="customerEmail" placeholder="e.g. john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="e.g. +250 788 123 456" required>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <span class="btn-text">Pay Securely</span>
+                    <div class="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            <!-- Error Display -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="/js/payment.js"></script>
+</body>
+</html>
